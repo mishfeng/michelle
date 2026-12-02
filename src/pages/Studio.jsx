@@ -34,6 +34,8 @@ import akpsi2 from '../assets/play/akpsi-2.jpg'
 import akpsi3 from '../assets/play/akpsi-3.jpg'
 import akpsi4 from '../assets/play/akpsi-4.jpg'
 import akpsi5 from '../assets/play/akpsi-5.jpg'
+import akpsiTriple from '../assets/play/akpsitriple.JPG'
+import akpsiSigma from '../assets/play/sigma.jpg'
 
 import picnicdayVideo1 from '../assets/play/picnicday-video-1.mp4'
 import picnicdayVideo2 from '../assets/play/picnicday-video-2.mp4'
@@ -42,6 +44,7 @@ import picnicday4 from '../assets/play/picnicday-4.jpg'
 import picnicday5 from '../assets/play/picnicday-5.jpg'
 import picnicday6 from '../assets/play/picnicday-6.jpg'
 import picnicday7 from '../assets/play/picnicday-7.jpg'
+import picnicdayGroup from '../assets/play/grouppd.JPG'
 
 import homecoming1 from '../assets/play/homecoming-1.jpg'
 import homecoming2 from '../assets/play/homecoming-2.jpg'
@@ -124,7 +127,7 @@ const PROJECTS = [
     category: 'Brand & graphics',
     dateRange: '2024',
     description: 'Created informational recruitment material to encourage the attendance of 200+ students',
-    images: [akpsi1, akpsi2, akpsi3, akpsi4, akpsi5].map((src) => ({ src })),
+    images: [akpsi1, akpsi2, akpsi3, akpsi4, akpsi5, akpsiTriple, akpsiSigma].map((src) => ({ src })),
     imageRadius: '0px',
   },
   {
@@ -158,6 +161,7 @@ const PROJECTS = [
       { src: picnicday5 },
       { src: picnicday6 },
       { src: picnicday7 },
+      { src: picnicdayGroup },
     ],
   },
   {

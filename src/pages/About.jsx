@@ -13,6 +13,7 @@ import aboutPhoto from '../assets/site/about-photo.jpeg'
 import iconLinkedin from '../assets/site/icon-linkedin.svg'
 import iconMail from '../assets/site/icon-mail.svg'
 
+import logoYelp from '../assets/about/logo-yelp.svg'
 import logoCapitalOne from '../assets/about/logo-capital-one.png'
 import logoHackdavis from '../assets/about/logo-hackdavis.png'
 import logoAdobe from '../assets/about/logo-adobe.png'
@@ -20,9 +21,10 @@ import logoDesignInteractive from '../assets/about/logo-design-interactive.png'
 
 import iconMapArtGallery from '../assets/about/icon-map-art-gallery.svg'
 import iconAppleFilled from '../assets/about/icon-apple-filled.svg'
+import iconRobot from '../assets/about/icon-robot.svg'
 
 import linkedin1 from '../assets/about/linkedin-1-visited-office.jpg'
-import linkedin2 from '../assets/about/linkedin-2-my-posts.jpg'
+import linkedin2 from '../assets/about/des.jpeg'
 import linkedin3 from '../assets/about/linkedin-3-chloe-shih.jpg'
 import linkedin4 from '../assets/about/linkedin-4-hackathon-workshop.jpg'
 
@@ -30,6 +32,9 @@ import florence1 from '../assets/about/florence-1-oil-painting.jpg'
 import florence2 from '../assets/about/florence-2-abroad-friends.jpg'
 import florence3 from '../assets/about/florence-3-palazzo-pitti.jpg'
 import florence4 from '../assets/about/florence-4-pasta-making.jpg'
+
+import remiTeaser from '../assets/home/remividd.mp4'
+import watchfulTeaser from '../assets/home/watchfulvidd.mp4'
 
 import teaching1 from '../assets/about/teaching-1-my-students.jpg'
 import teaching2 from '../assets/about/teaching-2-ice-breaker.jpg'
@@ -51,11 +56,21 @@ const sectionSubtitleClass = 'font-body text-[16px] leading-normal tracking-[0.1
 const JUMP_ITEMS = [
   { label: 'Experience', targetId: 'experience' },
   { label: 'Philosophy', targetId: 'philosophy' },
-  { label: 'Side quests', targetId: 'side-quests' },
+  {
+    label: 'Side quests',
+    targetId: 'side-quests',
+    children: [
+      { label: 'Linkedin Creator', targetId: 'linkedin-creator' },
+      { label: 'Designer in Italy', targetId: 'florence' },
+      { label: 'MLH 12x Hacker', targetId: 'mlh-12x-hacker' },
+      { label: 'HS Teacher', targetId: 'teaching' },
+    ],
+  },
   { label: 'Writing', targetId: 'writing' },
 ]
 
 const EXPERIENCE = [
+  { logo: logoYelp, logoAlt: 'Yelp', role: 'Community Experience', company: 'Yelp', year: '2026' },
   { logo: logoCapitalOne, logoAlt: 'Capital One', role: 'Product Design Intern', company: 'Capital One', year: '2025' },
   { logo: logoHackdavis, logoAlt: 'HackDavis', role: 'Product Designer', company: 'HackDavis', year: '2025' },
   { logo: logoAdobe, logoAlt: 'Adobe', role: 'Product Ambassador', company: 'Adobe', year: '2025' },
@@ -70,8 +85,8 @@ const EXPERIENCE = [
 
 const PHILOSOPHY = [
   'Character is who you are when no one is watching.',
-  'Be proactively reactive, not reactively proactive.',
-  'Beauty forms when curiosity follows inclination.',
+  "There's opportunity everywhere.",
+  'Magic begins when curiosity follows inclination.',
 ]
 
 const WRITING = [
@@ -102,7 +117,12 @@ const SIDE_QUESTS = [
       'Helping non-technical majors (like myself) break into tech through posting my career journey, event recaps, and my work. Proud to be inspiring over 12,000 product builders alike.',
     images: [
       { src: linkedin1, caption: 'Visited the LinkedIn office', width: '253px' },
-      { src: linkedin2, caption: 'My posts on LinkedIn', width: '254px' },
+      {
+        src: linkedin2,
+        caption: 'Lectured to 300 college students',
+        width: '254px',
+        link: { href: 'https://youtu.be/J309mHNTwD0', label: 'view video' },
+      },
       { src: linkedin3, caption: 'Met my role model, Chloe Shih', width: '253px' },
       { src: linkedin4, caption: 'Led "Hackathon 101" workshop', width: '254px' },
     ],
@@ -124,10 +144,34 @@ const SIDE_QUESTS = [
     ],
   },
   {
+    id: 'mlh-12x-hacker',
+    icon: iconRobot,
+    iconSize: 32,
+    title: 'MLH 12x Hacker',
+    viewHereHref: 'https://top.mlh.com/2025/profiles/michelle-feng',
+    dateRange: '2023 - 2025',
+    description:
+      'Discovered my love for technology through weekends of building with fellow enthusiasts. Strengthened my belief that anything is learnable, even in a weekend.',
+    images: [
+      {
+        video: remiTeaser,
+        caption: ["REMI helps people with Alzheimer's disease", 'SF Hacks 3x Prize Winner'],
+        width: 'calc(50% - 16px)',
+        link: { href: 'https://devpost.com/software/remi-ft132o' },
+      },
+      {
+        video: watchfulTeaser,
+        caption: ['Watchful.AI 24/7 protection against shootings', 'UPenn 2x Prize Winner'],
+        width: 'calc(50% - 16px)',
+        link: { href: 'https://devpost.com/software/watchful-ai-u5id0v' },
+      },
+    ],
+  },
+  {
     id: 'teaching',
     icon: iconAppleFilled,
     iconSize: 28,
-    title: 'High school teacher',
+    title: 'High School Teacher',
     viewHereHref: 'https://youtu.be/aa4rT_PS7ks',
     dateRange: '2023 - 24',
     description:
@@ -193,7 +237,8 @@ export default function About() {
                       In my past life, I&apos;ve explored interfaces at Capital One and studied design
                       in Florence, Italy and Davis, CA. Previously, I competed in 12 hackathons, hosted 2
                       hackathons, taught 50 high schoolers in tech and business, and cultivated a linkedIn
-                      community of 12,000 product builders.
+                      community of 12,000 product builders. Currently, growing Yelp&apos;s SF
+                      community!
                     </p>
                     <p className="flex items-center gap-3">
                       Building cool stuff? Let&apos;s chat :)
@@ -211,9 +256,11 @@ export default function About() {
               <Reveal as="section" id="experience" className="flex flex-col gap-6">
                 <h2 className={sectionHeadingClass}>Experience</h2>
                 {/* 2-up grid on mobile (first two side by side, last two side by
-                    side under them) — sm+ reverts to the original flex-wrap,
-                    fixed-width card layout. */}
-                <div className="grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:gap-6">
+                    side under them) — sm+ becomes a single scrollable row:
+                    exactly 4 fixed-width (252px) cards fit in view, any beyond
+                    that scroll into view horizontally instead of wrapping to a
+                    second row. */}
+                <div className="grid grid-cols-2 gap-4 sm:flex sm:gap-6 sm:overflow-x-auto sm:pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {EXPERIENCE.map((entry) => (
                     <ExperienceEntry key={entry.company} {...entry} />
                   ))}

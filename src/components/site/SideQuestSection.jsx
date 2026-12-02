@@ -1,4 +1,5 @@
 import iconArrowUpRight from '../../assets/site/icon-arrow-up-right.svg'
+import iconArrowUpRightWhite from '../../assets/site/icon-arrow-up-right-white.svg'
 
 // Figma pattern repeated for each Side Quests entry (e.g. nodes 309:433 card +
 // 348:976/309:432/309:434-436+348:979/309:441-442 for "LinkedIn Creator") — a
@@ -19,6 +20,7 @@ const TILT_CLASSES = [
 // the first two side by side and the last two side by side under them, each
 // caption still directly beneath its own photo.
 export default function SideQuestSection({
+  id,
   icon,
   iconSize = 40,
   title,
@@ -28,7 +30,7 @@ export default function SideQuestSection({
   images,
 }) {
   return (
-    <section className="flex min-w-0 flex-col gap-6 rounded-[8px] border-[0.5px] border-[#ddd] bg-[#f8f8f8] p-6 sm:p-10">
+    <section id={id} className="flex min-w-0 flex-col gap-6 rounded-[8px] border-[0.5px] border-[#ddd] bg-[#f8f8f8] p-6 sm:p-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -46,19 +48,89 @@ export default function SideQuestSection({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:flex sm:min-w-0 sm:flex-wrap sm:justify-between">
+      <div
+        className={`grid grid-cols-2 gap-4 sm:flex sm:min-w-0 sm:flex-wrap ${
+          images.length <= 2 ? 'sm:justify-start sm:gap-8' : 'sm:justify-between'
+        }`}
+      >
         {images.map((image, index) => (
           <div
-            key={image.caption}
-            className="group/photo flex min-w-0 flex-col gap-2 w-full sm:w-[var(--photo-w)]"
+            key={index}
+            className="group/photo flex min-w-0 w-full flex-col gap-2 sm:w-[var(--photo-w)]"
             style={{ '--photo-w': image.width, maxWidth: '100%' }}
           >
-            <img
-              src={image.src}
-              alt={image.alt || image.caption}
-              className={`h-[160px] w-full rounded-[8px] object-cover transition-transform duration-300 sm:h-[303px] ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
-            />
-            <p className="font-body text-[16px] leading-normal text-black opacity-50">{image.caption}</p>
+            {image.video ? (
+              image.link ? (
+                <a href={image.link.href} target="_blank" rel="noopener" className="block w-full shrink-0">
+                  <div
+                    className={`h-[160px] w-full rounded-[8px] bg-white p-1 transition-transform duration-300 sm:h-[303px] ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
+                  >
+                    <video
+                      src={image.video}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={image.alt || (Array.isArray(image.caption) ? image.caption.join(' · ') : image.caption)}
+                      className="h-full w-full rounded-[4px] object-cover"
+                    />
+                  </div>
+                </a>
+              ) : (
+                <div
+                  className={`h-[160px] w-full rounded-[8px] bg-white p-1 transition-transform duration-300 sm:h-[303px] ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
+                >
+                  <video
+                    src={image.video}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={image.alt || (Array.isArray(image.caption) ? image.caption.join(' · ') : image.caption)}
+                    className="h-full w-full rounded-[4px] object-cover"
+                  />
+                </div>
+              )
+            ) : image.link ? (
+              <a
+                href={image.link.href}
+                target="_blank"
+                rel="noopener"
+                className="relative block h-[160px] w-full shrink-0 overflow-hidden rounded-[8px] sm:h-[303px]"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt || image.caption}
+                  className={`h-full w-full object-cover transition-transform duration-300 ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
+                />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/50 opacity-0 transition-opacity duration-200 group-hover/photo:opacity-100">
+                  <img src={iconArrowUpRightWhite} alt="" className="size-7" />
+                  <span className="font-body text-[14px] font-medium leading-normal text-white">{image.link.label}</span>
+                </div>
+              </a>
+            ) : (
+              <img
+                src={image.src}
+                alt={image.alt || image.caption}
+                className={`h-[160px] w-full rounded-[8px] object-cover transition-transform duration-300 sm:h-[303px] ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
+              />
+            )}
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-body text-[16px] leading-normal text-black opacity-50">
+                {Array.isArray(image.caption) ? (
+                  <>
+                    {image.caption[0]}
+                    <br />
+                    {image.caption[1]}
+                  </>
+                ) : (
+                  image.caption
+                )}
+              </p>
+              {image.video && image.link && <img src={iconArrowUpRight} alt="" className="size-6 shrink-0 opacity-100" />}
+            </div>
           </div>
         ))}
       </div>
