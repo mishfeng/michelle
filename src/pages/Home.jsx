@@ -6,6 +6,7 @@ import SiteFooter from '../components/site/SiteFooter.jsx'
 import SiteBackground from '../components/site/SiteBackground.jsx'
 import WriteInHeading from '../components/site/WriteInHeading.jsx'
 import WaveText from '../components/site/WaveText.jsx'
+import WritingSection from '../components/site/WritingSection.jsx'
 import Reveal from '../components/site/Reveal.jsx'
 import planitTeaser from '../assets/home/planitvidd.mp4'
 import capitalOneTeaser from '../assets/home/cap1vidd.mp4'
@@ -16,7 +17,6 @@ import friendsPhoto3 from '../assets/home/friends3-web.jpg'
 import friendsPhoto4 from '../assets/home/friends4-web.jpg'
 import friendsPhoto5 from '../assets/home/friends5-web.jpg'
 import yelpPhoto from '../assets/home/yelp-web.jpg'
-import rubyPhoto from '../assets/home/ruby-web.jpg'
 
 const cardShellClass =
   'relative flex aspect-[665/500] w-full items-center justify-center overflow-hidden rounded-[12px] border-[0.5px] border-[#ddd] bg-[#f7f4f2]'
@@ -25,6 +25,22 @@ const cardShellClass =
 const thumbnailClass = 'origin-left transition-transform duration-300 ease-out group-hover:scale-[0.99]'
 
 const FRIENDS_PHOTOS = [friendsPhoto0, friendsPhoto1, friendsPhoto2, friendsPhoto3, friendsPhoto4, friendsPhoto5]
+
+const WRITING = [
+  {
+    id: 'personal-statement',
+    title: 'A personal statement',
+    date: '2026',
+    wordCount: 99,
+    body: [
+      'What gets you up every morning?',
+      'My favorite question to ask. Sometimes it’s creating something so magical I can\'t sleep. Sometimes it’s simply eating my favorite home cooked meal.',
+      'These days, it’s curiosity. What if we host dinner parties? What if we bring our favorite people? What if we make toys? What if it’s the most unforgettable night we’ve ever had?',
+      'All paths lead back to being curious! Curiosity about the people around me. Curiosity to design products I call toys. Curiosity in what fills the room with joy.',
+      'It’s made me a little more of a morning person.',
+    ],
+  },
+]
 
 // Cycles through the Friendsgiving photos, one every 800ms.
 function BannerCarousel({ photos, intervalMs = 800 }) {
@@ -67,69 +83,67 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mt-[128px] flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <div className="flex flex-col items-start gap-1 text-left">
+          <div className="relative mt-[128px] flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-left">
               <WriteInHeading
                 text="michelle feng"
                 className="font-display text-[50px] font-bold leading-normal text-black"
               />
-              <p className="relative -top-1 font-body text-[24px] font-light leading-normal text-black">
-                is a <span className="underline">technical</span>{' '}
-                <WaveText className="font-accent text-[24px] font-normal italic">experience designer</WaveText>
+              <p className="whitespace-nowrap font-body text-[24px] leading-normal text-black">
+                product <WaveText className="font-accent text-[24px] font-normal italic">design</WaveText> brain,{' '}
+                <WaveText className="font-accent text-[24px] font-normal italic">host</WaveText> heart
               </p>
             </div>
-            <p className="relative -top-1 max-w-[280px] text-right font-body text-[16px] leading-normal text-black/50">
-              Product designer brain,
-              <br />
-              Event planner hands
-            </p>
+
+            <svg
+              viewBox="0 0 25 25"
+              fill="none"
+              className="size-6 shrink-0 text-black/30"
+              aria-hidden
+            >
+              <path
+                d="M11.7083 7.29167L12.5 8.33333L13.2917 7.29167C14.2083 6.08333 15.5625 5.20833 17.1875 5.20833C19.7813 5.20833 21.875 7.30208 21.875 9.89583C21.875 10.8646 21.5833 11.7604 21.0833 12.5C20.2396 13.7604 12.5 21.875 12.5 21.875C12.5 21.875 4.76042 13.7604 3.91667 12.5C3.41667 11.7604 3.125 10.8646 3.125 9.89583C3.125 7.30208 5.21875 5.20833 7.8125 5.20833C9.4375 5.20833 10.7917 6.08333 11.7083 7.29167Z"
+                stroke="currentColor"
+                strokeWidth="2.08333"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          <hr className="mt-6 border-t-[0.5px] border-[#ddd]" />
+        </div>
+
+        <div className="relative mx-auto mt-12 max-w-[1500px] px-6 xl:px-[70px]">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-[34px] sm:grid-cols-2">
+            <Reveal delay={0}>
+              <a
+                href="https://www.figma.com/proto/jKrZcZ03m3tnlzwJcmhTEc/michelle-feng---work-sample?node-id=1-4&viewport=110%2C229%2C0.08&t=y76OAzcOsCyQgZ7A-1&scaling=contain&content-scaling=fixed&page-id=0%3A1"
+                target="_blank"
+                rel="noopener"
+                data-cursor="case-study"
+                className="group flex min-w-0 flex-col"
+              >
+                <div className={`${cardShellClass} ${thumbnailClass}`}>
+                  <BannerCarousel photos={FRIENDS_PHOTOS} />
+                </div>
+                <ProjectCaption title="Friendsgiving for builders in SF" subtitle="2026" />
+              </a>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <div data-cursor="case-study" className="group flex min-w-0 flex-col">
+                <div className={`${cardShellClass} ${thumbnailClass}`}>
+                  <img src={yelpPhoto} alt="" className="absolute inset-0 size-full object-cover" />
+                </div>
+                <ProjectCaption title="Building Yelp’s SF Community" subtitle="Yelp · 2026" />
+              </div>
+            </Reveal>
           </div>
         </div>
 
-        <div className="relative mx-auto mt-4 max-w-[1500px] px-6 xl:px-[70px]">
-          <Reveal>
-            <div className="group flex min-w-0 flex-col">
-              <div className="relative aspect-[1500/700] w-full overflow-hidden rounded-[12px] border-[0.5px] border-[#ddd] bg-[#f7f4f2]">
-                <BannerCarousel photos={FRIENDS_PHOTOS} />
-              </div>
-              <ProjectCaption title="Friendsgiving for builders in SF" subtitle="2026" />
-            </div>
-          </Reveal>
-        </div>
-
         <div className="relative mx-auto max-w-[1500px] px-6 pb-[100px] xl:px-[70px]">
-          <div className="mt-16 flex flex-col gap-[34px]">
-            {/* Each row owns a static label beside it — no shared sticky nav,
-                so "Event design" stays with the top row and "Product design"
-                stays with the bottom row as the page scrolls. */}
-            <div className="flex flex-wrap items-start gap-x-[27px] gap-y-4">
-              <div className="hidden w-[154px] shrink-0 sm:block">
-                <span className="font-body text-[16px] leading-normal tracking-[0.32px] text-black/50">
-                  Event design
-                </span>
-              </div>
-
-              <div id="event-design" className="grid min-w-0 flex-1 basis-full grid-cols-1 gap-x-6 gap-y-[34px] sm:basis-0 sm:grid-cols-2">
-                <Reveal delay={0}>
-                  <div className="group flex min-w-0 flex-col">
-                    <div className={cardShellClass}>
-                      <img src={yelpPhoto} alt="" className="absolute inset-0 size-full object-cover" />
-                    </div>
-                    <ProjectCaption title="Building Yelp’s SF Community" subtitle="Yelp · 2026" />
-                  </div>
-                </Reveal>
-
-                <Reveal delay={100}>
-                  <div className="group flex min-w-0 flex-col">
-                    <div className={cardShellClass}>
-                      <img src={rubyPhoto} alt="" className="absolute inset-0 size-full object-cover" />
-                    </div>
-                    <ProjectCaption title="Team surprise send off dinner" subtitle="2026" />
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-
+          <div className="mt-[100px] flex flex-col gap-[34px]">
             <div className="flex flex-wrap items-start gap-x-[27px] gap-y-4">
               <div className="hidden w-[154px] shrink-0 sm:block">
                 <span className="font-body text-[16px] leading-normal tracking-[0.32px] text-black/50">
@@ -176,6 +190,15 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <Reveal className="mt-[100px] flex flex-wrap items-start gap-x-[27px] gap-y-4">
+            <div className="hidden w-[154px] shrink-0 sm:block">
+              <span className="font-body text-[16px] leading-normal tracking-[0.32px] text-black/50">Writing</span>
+            </div>
+            <div className="min-w-0 flex-1 basis-full sm:basis-0">
+              <WritingSection entries={WRITING} />
+            </div>
+          </Reveal>
         </div>
 
         <SiteFooter />
