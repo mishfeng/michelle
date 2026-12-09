@@ -40,6 +40,17 @@ const WRITING = [
       'It’s made me a little more of a morning person.',
     ],
   },
+  {
+    id: 'boredom',
+    title: 'Boredom',
+    date: '2026',
+    wordCount: 214,
+    body: [
+      'The best ideas come to me in the back of the classroom mid lecture. My laptop is already playing its generic apple wallpaper while I’m doodling in my notebook. As the professor lectures about the rise of luxury brands, images form at the tip of my pen… shoes, bags, clothes, you name it. I’ve even made room to express poetry I didn’t even know existed inside me.',
+      'The best part? The end of class when I stare at my notebook in awe. Like who created this because it sure wasn’t me… except, it was me. I always wondered how I could recreate this magical feeling as a creative. I realized she only came out when I was bored. That’s when my mind got permission to wander. But this version of me didn’t come out often in college. Between homework, internships, and clubs, she only came to play during lectures.',
+      'But what if she played everyday? What if she played while she embraced the boredom of waiting for her food or watching paint dry? Imagine what she’d be able to create. The best ideas come to me when I allow my brain to sit through uncomfortable problems, emotions, and tension between thoughts. When I give myself enough time to be bored out of my mind.',
+    ],
+  },
 ]
 
 // Cycles through the Friendsgiving photos, one every 800ms.
