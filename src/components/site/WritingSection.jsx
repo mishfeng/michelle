@@ -17,7 +17,7 @@ export default function WritingSection({ entries, className = '' }) {
 
   return (
     <div
-      className={`flex flex-col gap-6 sm:h-[321px] sm:min-h-[171px] sm:flex-row sm:gap-0 sm:resize-y sm:overflow-auto sm:rounded-[8px] sm:border-[0.5px] sm:border-[#ddd] sm:bg-[#f8f8f8] ${className}`}
+      className={`flex flex-col gap-6 sm:h-[420px] sm:min-h-[171px] sm:flex-row sm:gap-0 sm:resize-y sm:overflow-auto sm:rounded-[8px] sm:border-[0.5px] sm:border-[#ddd] sm:bg-[#f8f8f8] ${className}`}
     >
       <div className="relative sm:w-[220px] sm:shrink-0 sm:border-b-0 sm:border-r-[0.5px] sm:border-[#ddd]">
         <div className="flex flex-col gap-2 sm:h-full sm:overflow-y-auto sm:p-4">

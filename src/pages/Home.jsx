@@ -7,6 +7,7 @@ import SiteBackground from '../components/site/SiteBackground.jsx'
 import WriteInHeading from '../components/site/WriteInHeading.jsx'
 import WaveText from '../components/site/WaveText.jsx'
 import WritingSection from '../components/site/WritingSection.jsx'
+import FavoritesSection from '../components/site/FavoritesSection.jsx'
 import Reveal from '../components/site/Reveal.jsx'
 import planitTeaser from '../assets/home/planitvidd.mp4'
 import capitalOneTeaser from '../assets/home/cap1vidd.mp4'
@@ -49,6 +50,126 @@ const WRITING = [
       'The best ideas come to me in the back of the classroom mid lecture. My laptop is already playing its generic apple wallpaper while I’m doodling in my notebook. As the professor lectures about the rise of luxury brands, images form at the tip of my pen… shoes, bags, clothes, you name it. I’ve even made room to express poetry I didn’t even know existed inside me.',
       'The best part? The end of class when I stare at my notebook in awe. Like who created this because it sure wasn’t me… except, it was me. I always wondered how I could recreate this magical feeling as a creative. I realized she only came out when I was bored. That’s when my mind got permission to wander. But this version of me didn’t come out often in college. Between homework, internships, and clubs, she only came to play during lectures.',
       'But what if she played everyday? What if she played while she embraced the boredom of waiting for her food or watching paint dry? Imagine what she’d be able to create. The best ideas come to me when I allow my brain to sit through uncomfortable problems, emotions, and tension between thoughts. When I give myself enough time to be bored out of my mind.',
+    ],
+  },
+]
+
+const FAVORITES = [
+  {
+    id: 'entertainment',
+    label: 'Entertainment',
+    groups: [
+      {
+        heading: 'Books',
+        items: [
+          { text: 'Mastery', url: 'https://www.goodreads.com/book/show/13589182' },
+          { text: 'Never Split the Difference', url: 'https://www.goodreads.com/book/show/26156469-never-split-the-difference' },
+          { text: 'Growing Influence', url: 'https://www.goodreads.com/book/show/39090986' },
+          { text: 'The Alchemist', url: 'https://www.goodreads.com/book/show/865' },
+          {
+            text: 'The Invisible Life of Addie LaRue',
+            url: 'https://www.goodreads.com/book/show/50623864-the-invisible-life-of-addie-larue',
+          },
+        ],
+      },
+      {
+        heading: 'Movies',
+        items: [
+          { text: 'Dead Poets Society', url: 'https://www.imdb.com/title/tt0097165/' },
+          { text: 'Good Will Hunting', url: 'https://www.imdb.com/title/tt0119217/' },
+          { text: 'Zootopia 2', url: 'https://www.imdb.com/title/tt26443597/' },
+          { text: '21 Jump Street', url: 'https://www.imdb.com/title/tt1232829/' },
+          { text: 'Pretty Woman', url: 'https://www.imdb.com/title/tt0100405/' },
+        ],
+      },
+      {
+        heading: 'TV',
+        items: [{ text: 'White Collar', url: 'https://www.imdb.com/title/tt1358522/' }],
+      },
+    ],
+  },
+  {
+    id: 'lifestyle',
+    label: 'Lifestyle',
+    groups: [
+      {
+        heading: 'Self care',
+        items: [
+          { text: "Dr. Tung's smart floss", url: 'https://www.grove.co/products/smart-floss' },
+          { text: 'Marvis mint toothpaste', url: 'https://www.cultbeauty.co.uk/marvis-toothpaste-whitening-mint/13347736.html' },
+          { text: '&honey hair treatment', url: 'https://www.ulta.com/brand/honey' },
+          { text: 'Ole Henriksen lip treatment', url: 'https://www.sephora.com/product/pout-preserve-peptide-lip-treatment-P503878' },
+          { text: 'The Ordinary exfoliating toner', url: 'https://theordinary.com/100418.html' },
+        ],
+      },
+      {
+        heading: 'Thinking tools',
+        items: ['Mini sakura notebook', 'Huge whiteboard', 'Kindle'],
+      },
+      {
+        heading: 'Apps',
+        items: [
+          { text: 'Claude Design', domain: 'claude.ai', url: 'https://claude.ai' },
+          { text: 'Granola', domain: 'granola.ai', url: 'https://www.granola.ai' },
+          { text: 'The Fork', domain: 'thefork.com', url: 'https://www.thefork.com' },
+        ],
+      },
+      {
+        heading: 'Apps of all time',
+        items: [
+          { text: 'Spotify', domain: 'spotify.com', url: 'https://www.spotify.com' },
+          { text: 'Beli', domain: 'beliapp.com', url: 'https://www.beliapp.com' },
+          { text: 'Flighty', domain: 'flightyapp.com', url: 'https://www.flightyapp.com' },
+          { text: 'Google Maps', domain: 'google.com', url: 'https://maps.google.com' },
+          { text: 'Claude', domain: 'claude.ai', url: 'https://claude.ai' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'travel-food',
+    label: 'Travel/Food',
+    groups: [
+      {
+        heading: 'Bites',
+        items: [
+          { text: 'Blue Whale breakfast burrito in San Diego', url: 'https://www.yelp.com/biz/blue-whale-la-jolla' },
+          { text: 'Burma Superstar in San Francisco', url: 'https://www.yelp.com/biz/burma-superstar-san-francisco-2' },
+          { text: 'Trattoria Zaza in Florence', url: 'https://trattoriazaza.it' },
+          "São Miguel d'Alfama pastel de nata in Lisbon",
+          { text: "An's Hatmakers ice cream in San Diego", url: 'https://www.yelp.com/biz/ans-hatmakers-del-mar' },
+        ],
+      },
+      {
+        heading: 'Drinks',
+        items: [
+          { text: 'Desouro boba tea in Irvine', url: 'https://www.yelp.com/biz/desouro-irvine-4' },
+          { text: 'Rok matcha in Los Angeles', url: 'https://www.yelp.com/biz/r%C5%8Dk-coffee-and-tea-studio-city-los-angeles-4' },
+          { text: 'Matsu matcha in Santa Clara', url: 'https://www.yelp.com/biz/matsu-matcha-santa-clara' },
+          { text: 'Sohn in San Francisco', url: 'https://www.yelp.com/biz/s%C5%8Dhn-san-francisco' },
+          { text: 'Dandelion Chocolate in San Francisco', url: 'https://www.yelp.com/biz/dandelion-chocolate-san-francisco-9' },
+        ],
+      },
+      {
+        heading: 'Nightlife',
+        items: [
+          { text: 'Raised by Wolves speakeasy in San Diego', url: 'https://www.yelp.com/biz/raised-by-wolves-san-diego' },
+          { text: 'Jerry Thomas Speakeasy in Rome', url: 'https://www.thejerrythomasproject.it' },
+          { text: 'Instant Fogas Complex club in Budapest', url: 'https://instant-fogas.com' },
+          'Space club in Florence, OMG',
+          'Red Garter karaoke bar in Florence',
+        ],
+      },
+      {
+        heading: 'Cities',
+        items: [
+          { text: 'Florence, Italy', url: 'https://en.wikipedia.org/wiki/Florence' },
+          { text: 'Budapest, Hungary', url: 'https://en.wikipedia.org/wiki/Budapest' },
+          { text: 'Lisbon, Portugal', url: 'https://en.wikipedia.org/wiki/Lisbon' },
+          { text: 'Barcelona, Spain', url: 'https://en.wikipedia.org/wiki/Barcelona' },
+          { text: 'Kyoto, Japan', url: 'https://en.wikipedia.org/wiki/Kyoto' },
+        ],
+      },
     ],
   },
 ]
@@ -204,10 +325,11 @@ export default function Home() {
 
           <Reveal className="mt-[100px] flex flex-wrap items-start gap-x-[27px] gap-y-4">
             <div className="hidden w-[154px] shrink-0 sm:block">
-              <span className="font-body text-[16px] leading-normal tracking-[0.32px] text-black/50">Writing</span>
+              <span className="font-body text-[16px] leading-normal tracking-[0.32px] text-black/50">Thoughts</span>
             </div>
-            <div className="min-w-0 flex-1 basis-full sm:basis-0">
+            <div className="grid min-w-0 flex-1 basis-full grid-cols-1 gap-x-6 gap-y-[34px] sm:basis-0 sm:grid-cols-[2fr_1fr]">
               <WritingSection entries={WRITING} />
+              <FavoritesSection categories={FAVORITES} />
             </div>
           </Reveal>
         </div>
