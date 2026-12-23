@@ -264,12 +264,18 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={100}>
-              <div data-cursor="case-study" className="group flex min-w-0 flex-col">
+              <a
+                href="https://www.yelp.com/biz/yelp-community-event-uno-dos-tacos-san-francisco?sort_by=date_desc"
+                target="_blank"
+                rel="noopener"
+                data-cursor="case-study"
+                className="group flex min-w-0 flex-col"
+              >
                 <div className={`${cardShellClass} ${thumbnailClass}`}>
                   <img src={yelpPhoto} alt="" className="absolute inset-0 size-full object-cover" />
                 </div>
                 <ProjectCaption title="Building Yelp’s SF Community" subtitle="Yelp · 2026" />
-              </div>
+              </a>
             </Reveal>
           </div>
         </div>
