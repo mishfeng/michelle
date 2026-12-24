@@ -18,6 +18,7 @@ import friendsPhoto3 from '../assets/home/friends3-web.jpg'
 import friendsPhoto4 from '../assets/home/friends4-web.jpg'
 import friendsPhoto5 from '../assets/home/friends5-web.jpg'
 import yelpPhoto from '../assets/home/yelp-web.jpg'
+import ArrowUpRight from '../components/site/ArrowUpRight.jsx'
 
 const cardShellClass =
   'relative flex aspect-[665/500] w-full items-center justify-center overflow-hidden rounded-[12px] border-[0.5px] border-[#ddd] bg-[#f7f4f2]'
@@ -190,13 +191,21 @@ function BannerCarousel({ photos, intervalMs = 800 }) {
 // replacing the old stacked two-line caption. Hover-only on sm+ (both halves
 // fade in together on thumbnail hover), but shown at rest below sm — touch
 // devices have no hover state to reveal it otherwise.
-function ProjectCaption({ title, subtitle }) {
+//
+// `external` adds the same right-aligned up-right arrow the MLH hackathon
+// thumbnails use in SideQuestSection, marking the thumbnails that leave the
+// site (Friendsgiving, Yelp) rather than opening a case study. It fades with
+// the caption instead of sitting at opacity-100 like the side-quest one, since
+// here the whole caption row is hidden at rest on sm+ and a lone floating
+// arrow under the image would read as unrelated to it.
+function ProjectCaption({ title, subtitle, external = false }) {
   return (
-    <div className="mt-3 flex items-baseline justify-between gap-4">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-body text-[16px] leading-normal text-black opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
+    <div className="mt-3 flex items-baseline justify-between gap-4 font-body text-[16px] leading-normal text-black opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <p className="font-semibold">{title}</p>
         <p>{subtitle}</p>
       </div>
+      {external && <ArrowUpRight className="size-6 shrink-0 self-center" />}
     </div>
   )
 }
@@ -259,7 +268,7 @@ export default function Home() {
                 <div className={`${cardShellClass} ${thumbnailClass}`}>
                   <BannerCarousel photos={FRIENDS_PHOTOS} />
                 </div>
-                <ProjectCaption title="Friendsgiving for builders in SF" subtitle="2026" />
+                <ProjectCaption title="Friendsgiving for builders in SF" subtitle="2026" external />
               </a>
             </Reveal>
 
@@ -274,7 +283,7 @@ export default function Home() {
                 <div className={`${cardShellClass} ${thumbnailClass}`}>
                   <img src={yelpPhoto} alt="" className="absolute inset-0 size-full object-cover" />
                 </div>
-                <ProjectCaption title="Building Yelp’s SF Community" subtitle="Yelp · 2026" />
+                <ProjectCaption title="Building Yelp’s SF Community" subtitle="Yelp · 2026" external />
               </a>
             </Reveal>
           </div>
