@@ -4,9 +4,8 @@ import iconLinkedinColor from '../../assets/site/icon-linkedin-color.svg'
 import iconSubstack from '../../assets/site/icon-substack.svg'
 import iconSubstackColor from '../../assets/site/icon-substack-color.svg'
 import iconTwitter from '../../assets/site/icon-twitter-fill.svg'
-import iconHeartOutline from '../../assets/site/icon-heart-outline.svg'
-import iconHeartFilled from '../../assets/site/icon-heart-filled.svg'
 import WriteInHeading from './WriteInHeading.jsx'
+import Webring from './Webring.jsx'
 
 // Figma node 430:5334/5547 ("footer portfolio 2026", portfolio-2026 iteration
 // 9/10 redesign) — identical across Home/Studio/About, so it's a shared component.
@@ -87,30 +86,42 @@ export default function SiteFooter() {
       className="border-t-[0.5px] border-[#ddd] bg-white px-6 py-10 sm:px-[70px] sm:py-[52px]"
     >
       {/* Mobile-only layout: name/nav + icon row (mail, LinkedIn, Substack, X)
-          share one line, icons right-aligned. Hearts and the "Want to work
-          together?"/email text are dropped entirely on mobile — the mailto
-          link lives in the icon row instead. */}
-      <div className="flex w-full items-start justify-between gap-4 text-left sm:hidden">
-        <NameAndNav />
-        <div className="flex items-center gap-4">
-          {MOBILE_SOCIALS.map((social) => (
-            <SocialLink key={social.label} social={social} />
-          ))}
+          share one line, icons right-aligned. The "Want to work together?"/
+          email text is dropped entirely on mobile — the mailto link lives in
+          the icon row instead. The webring badge gets its own centered line
+          below rather than being dropped like the hearts were: the ring's
+          whole point is that visitors can step through it, and a phone is
+          where plenty of them will be. */}
+      <div className="flex flex-col gap-6 sm:hidden">
+        <div className="flex w-full items-start justify-between gap-4 text-left">
+          <NameAndNav />
+          <div className="flex items-center gap-4">
+            {MOBILE_SOCIALS.map((social) => (
+              <SocialLink key={social.label} social={social} />
+            ))}
+          </div>
         </div>
+        <Webring className="self-center" />
       </div>
 
       {/* Desktop layout — unchanged. */}
       <div className="hidden sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6">
         <NameAndNav />
 
-        {/* Rest state shows the two heart icons (full brown, matching the
-            custom cursor); hovering swaps to the words. */}
-        <div className="group relative flex h-[25px] w-[140px] items-center justify-center justify-self-center">
-          <div className="absolute inset-0 flex items-center justify-center gap-2 transition-opacity duration-200 group-hover:opacity-0">
-            <img src={iconHeartOutline} alt="" className="size-[25px]" />
-            <img src={iconHeartFilled} alt="" className="size-6" />
-          </div>
-          <p className="absolute inset-0 flex items-center justify-center whitespace-nowrap font-body text-[16px] leading-normal text-black opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        {/* The two heart icons that used to sit here are now the Mount Tam
+            Webring badge, in the same brand brown and the same 25px height.
+            "made with love © 2026" can't swap in on hover the way it did for
+            the hearts — the badge plays its own hover animation and its
+            prev/next arrows have to stay clickable — so it fades in beneath
+            instead, absolutely positioned so revealing it never shifts the
+            badge or the footer's height. */}
+        <div className="group relative flex h-[36px] w-[140px] items-center justify-center justify-self-center">
+          <Webring />
+          {/* left-1/2 + -translate-x-1/2 rather than left-0 w-full text-center:
+              the line is wider than the 140px badge slot, and a centered line
+              wider than its box overflows to the right only, which left it
+              visibly off-axis from the mountain above it. */}
+          <p className="pointer-events-none absolute top-full left-1/2 mt-1 w-max -translate-x-1/2 whitespace-nowrap font-body text-[16px] leading-normal text-black opacity-0 transition-opacity duration-200 group-hover:opacity-100">
             made with love © 2026
           </p>
         </div>
