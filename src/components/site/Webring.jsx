@@ -18,10 +18,10 @@ const SLUG = 'michelle-feng'
 // Everything the widget renders lives in a shadow root, so none of the site's
 // CSS reaches it and none of its CSS leaks out; it's styled only through the
 // custom properties below, in the same brand brown as the heart icons it
-// replaced (and the custom cursor). The widget scales its mark to 2.5x
-// --webring-size, but the top ~43% of that box is empty sky for the sunrise to
-// rise into, so 0.9rem gives a 36px box holding ~20px of actual mountain —
-// about the ink the 25px hearts had, rather than 25px of mostly-empty box.
+// replaced (and the custom cursor). Sizing is indirect: the widget scales its
+// mark to 2.5x --webring-size, and the mountain fills only the bottom 56.8% of
+// that box (the rest is empty sky for the sunrise to rise into). 1.1rem is
+// what makes the mountain itself 25px tall — 1.1 * 16 * 2.5 * 0.568 ≈ 25.
 // The footer renders a badge in each of its two layouts (one mobile, one
 // desktop), but the ring only needs fetching once — the single script run
 // finds every data-webring div on the page, and both are already committed by
@@ -44,7 +44,7 @@ export default function Webring({ className = '' }) {
       data-member={SLUG}
       className={className}
       style={{
-        '--webring-size': '0.9rem',
+        '--webring-size': '1.1rem',
         '--webring-color': '#7a5138',
         '--webring-accent': '#cba881',
       }}

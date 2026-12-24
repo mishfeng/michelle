@@ -1,16 +1,16 @@
 import iconMail from '../../assets/site/icon-mail.svg'
 import iconLinkedin from '../../assets/site/icon-linkedin.svg'
 import iconLinkedinColor from '../../assets/site/icon-linkedin-color.svg'
-import iconSubstack from '../../assets/site/icon-substack.svg'
-import iconSubstackColor from '../../assets/site/icon-substack-color.svg'
+import iconInstagram from '../../assets/site/icon-instagram-fill.svg'
+import iconInstagramColor from '../../assets/site/icon-instagram-color.svg'
 import iconTwitter from '../../assets/site/icon-twitter-fill.svg'
 import WriteInHeading from './WriteInHeading.jsx'
 import Webring from './Webring.jsx'
 
 // Figma node 430:5334/5547 ("footer portfolio 2026", portfolio-2026 iteration
 // 9/10 redesign) — identical across Home/Studio/About, so it's a shared component.
-// Down to 3 social icons (LinkedIn, Substack, X) per that node — Instagram and
-// Spotify aren't in the redesign.
+// 3 social icons per that node, now LinkedIn/Instagram/X (Instagram took
+// Substack's slot).
 // The X mark's source SVG has no built-in padding (its viewBox tightly bounds
 // the glyph), while LinkedIn's and Substack's glyphs sit inside a padded
 // 24x24 grid — at a shared size-6, X reads noticeably bigger/bolder than the
@@ -18,10 +18,14 @@ import Webring from './Webring.jsx'
 // visual ink roughly matches its neighbors' ink size instead of their shared box.
 // hoverIcon is each platform's real brand color, swapped in on hover — X has
 // none since its brand color already is black, so hovering it just fades from
-// the muted rest-state opacity up to full solid black.
+// the muted rest-state opacity up to full solid black. Instagram's "real brand
+// color" is its gradient rather than a flat value, so its hover icon carries
+// one; the filled (mdi) glyph is used here rather than the outline
+// icon-instagram.svg the Studio page uses, which would read lighter than its
+// solid-fill neighbors at this size.
 const SOCIALS = [
   { icon: iconLinkedin, hoverIcon: iconLinkedinColor, href: 'https://www.linkedin.com/in/missmichfeng/', label: 'LinkedIn', className: 'size-6' },
-  { icon: iconSubstack, hoverIcon: iconSubstackColor, href: 'https://substack.com/@missmichfeng', label: 'Substack', className: 'size-6' },
+  { icon: iconInstagram, hoverIcon: iconInstagramColor, href: 'https://www.instagram.com/missmichfeng/', label: 'Instagram', className: 'size-6' },
   { icon: iconTwitter, hoverIcon: null, href: 'https://x.com/missmichfeng', label: 'X (Twitter)', className: 'h-[15px] w-auto' },
 ]
 
@@ -109,32 +113,27 @@ export default function SiteFooter() {
         <NameAndNav />
 
         {/* The two heart icons that used to sit here are now the Mount Tam
-            Webring badge, in the same brand brown and the same 25px height.
-            "made with love © 2026" can't swap in on hover the way it did for
-            the hearts — the badge plays its own hover animation and its
-            prev/next arrows have to stay clickable — so it fades in beneath
-            instead, absolutely positioned so revealing it never shifts the
-            badge or the footer's height. */}
-        <div className="group relative flex h-[36px] w-[140px] items-center justify-center justify-self-center">
-          <Webring />
-          {/* left-1/2 + -translate-x-1/2 rather than left-0 w-full text-center:
-              the line is wider than the 140px badge slot, and a centered line
-              wider than its box overflows to the right only, which left it
-              visibly off-axis from the mountain above it. */}
-          <p className="pointer-events-none absolute top-full left-1/2 mt-1 w-max -translate-x-1/2 whitespace-nowrap font-body text-[16px] leading-normal text-black opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-            made with love © 2026
-          </p>
-        </div>
+            Webring badge, in the same brand brown. No fixed box: the badge
+            sizes itself from --webring-size, and the copyright line that used
+            to share this slot now lives in the social row on the right. */}
+        <Webring className="justify-self-center" />
 
         <div className="flex flex-col items-end gap-4">
           <div className="flex flex-col items-end gap-1 text-right font-body text-[16px] leading-normal tracking-[0.1px] text-black">
             <p className="opacity-50">Want to work together?</p>
             <a href="mailto:michellefeng153@gmail.com">michellefeng153@gmail.com</a>
           </div>
+          {/* Copyright closes the social row, to the right of the X icon,
+              muted to match "Want to work together?" above it. ml-1 on top of
+              the row's gap-4 so it reads as a line beside the icons rather
+              than a fourth item in the set. */}
           <div className="flex items-center gap-4">
             {SOCIALS.map((social) => (
               <SocialLink key={social.label} social={social} />
             ))}
+            <p className="ml-1 whitespace-nowrap font-body text-[16px] leading-normal tracking-[0.1px] text-black opacity-50">
+              © 2026
+            </p>
           </div>
         </div>
       </div>
