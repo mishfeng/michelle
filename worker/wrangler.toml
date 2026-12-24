@@ -1,0 +1,7 @@
+name = "mf-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Deliberately no [routes]/custom domain here — this Worker is only ever
+# reachable at its own *.workers.dev subdomain, so none of this touches
+# michfeng.com's existing GitHub Pages DNS setup.
